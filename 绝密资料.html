@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>密码验证看视频</title>
+    <style>
+        /* 简单美化，用你之前关注的棕色系营造温暖感 */
+        body {
+            background-color: #f5e9d8; /* 浅棕底色 */
+            text-align: center;
+            padding-top: 100px;
+            font-family: Arial, sans-serif;
+        }
+        .link-btn {
+            background-color: #8b5a2b; /* 深棕按钮 */
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            display: inline-block;
+        }
+        .link-btn:hover {
+            background-color: #6b4423; /* hover加深 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 点击这个棕色按钮触发密码验证 -->
+    <a href="javascript:checkPwd()" class="link-btn">点击验证密码，观看【科一必过宝典】绝密⭐⭐⭐</a>
+
+    <script>
+        // 密码验证逻辑
+        function checkPwd() {
+            // 可自行修改密码（把"123456"换成你想要的密码）
+            let correctPwd = "952711";
+            let userPwd = prompt("请输入观看密码：");
+            
+            if (userPwd === correctPwd) {
+                // 密码正确，打开嵌入B站视频的页面（用iframe确保视频能正常加载）
+                let videoPage = window.open("", "_blank");
+                videoPage.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>母猪排队掉下水沟 - 视频播放</title>
+                        <style>
+                            body { margin: 0; padding: 20px; background: #f8f5f0; }
+                            .video-box { width: 100%; max-width: 1000px; margin: 0 auto; }
+                            iframe { width: 100%; height: 560px; border: none; border-radius: 8px; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="video-box">
+                            <!-- B站视频iframe嵌入代码（基于官方规则生成，避免解析失败） -->
+                            <iframe src="https://player.bilibili.com/player.html?aid=5411b7UA&bvid=BV1w5411b7UA&cid=xxxxxx&page=1" 
+                                scrolling="no" allowfullscreen="allowfullscreen">
+                            </iframe>
+                        </div>
+                    </body>
+                    </html>
+                `);
+            } else {
+                alert("密码错误！请重新输入");
+            }
+        }
+    </script>
+</body>
+</html>
